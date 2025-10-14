@@ -5,6 +5,7 @@ class AudioPlayerPlugin extends GenericPlugin {
 	public function register($category, $path, $mainContextId = NULL) {
 		$success = parent::register($category, $path);
 		if ($success && $this->getEnabled()) {
+			HookRegistry::register('TemplateManager::display', [$this, 'addScripts']);
 		}
 		return $success;
 	}
@@ -17,4 +18,23 @@ class AudioPlayerPlugin extends GenericPlugin {
 		return __('plugins.generic.audioPlayer.description');
 	}
 
+	public function addScripts($hookName, $args)
+    {
+		$templateMgr = $args[0];
+        $template = $args[1];
+        $request = Application::get()->getRequest();
+
+		if($template != "frontend/pages/article.tpl") {
+			return false;
+		}
+
+        $templateMgr->addJavaScript(
+            'audioplayer',
+            $request->getBaseUrl() . '/' . $this->getPluginPath() . '/js/AudioPlayer.js',
+            [
+                'contexts' => 'frontend',
+                'priority' => STYLE_SEQUENCE_LAST,
+            ]
+        );
+    }
 }
