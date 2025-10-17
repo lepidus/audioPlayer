@@ -88,12 +88,13 @@
     async function initAudioPlayers() {
         let galleysItem = document.querySelector('.item.galleys');
         if (!galleysItem) return;
-
+        
         let galleyLinks = document.querySelectorAll('.galleys_links a.obj_galley_link');   
-
-        // Verifica cada link de forma assíncrona
+        let supGalleyLinks = document.querySelectorAll('.supplementary_galleys_links a.obj_galley_link_supplementary');   
+        let allGalleyLinks = [...galleyLinks, ...supGalleyLinks];
         let checkPromises = [];
-        galleyLinks.forEach(function (link) {
+        
+        allGalleyLinks.forEach(function (link) {
             let text = link.textContent.trim();
             let href = link.href;
 
