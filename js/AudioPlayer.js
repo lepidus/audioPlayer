@@ -2,9 +2,9 @@
     'use strict';
 
     // --- Injeta CSS no head (apenas uma vez) ---
-    var styleId = 'audio-player-styles';
+    let styleId = 'audio-player-styles';
     if (!document.getElementById(styleId)) {
-        var style = document.createElement('style');
+        let style = document.createElement('style');
         style.id = styleId;
         style.textContent = `
     .item.audio-player {
@@ -38,26 +38,26 @@
     */
     async function isAudioFile(href) {
         try {
-            var response = await fetch(href, {
+            let response = await fetch(href, {
                 method: 'HEAD',
                 cache: 'no-cache',
                 redirect: 'follow'
             });
 
-            var finalUrl = response.url;
-            var contentType = response.headers.get('Content-Type');
-            var isAudio = contentType && contentType.toLowerCase().startsWith('audio/');
+            let finalUrl = response.url;
+            let contentType = response.headers.get('Content-Type');
+            let isAudio = contentType && contentType.toLowerCase().startsWith('audio/');
 
             return { isAudio: isAudio, finalUrl: finalUrl };
         } catch (error) {
             // Fallback: verifica pela extensão apenas se houver erro
-            var hasAudioExtension = /\.(mp3|wav|ogg|m4a|aac|flac|opus|webm)$/i.test(href);
+            let hasAudioExtension = /\.(mp3|wav|ogg|m4a|aac|flac|opus|webm)$/i.test(href);
             return { isAudio: hasAudioExtension, finalUrl: href };
         }
     }
 
     function createAudioPlayer(href) {
-        var audio = document.createElement('audio');
+        let audio = document.createElement('audio');
         audio.controls = true;
         audio.preload = 'metadata';
         audio.crossOrigin = 'anonymous';
@@ -68,14 +68,14 @@
     }
 
     function createAudioItem(text, href) {
-        var audioItem = document.createElement('div');
+        let audioItem = document.createElement('div');
         audioItem.className = 'item audio-player';
 
-        var label = document.createElement('h2');
+        let label = document.createElement('h2');
         label.className = 'label';
         label.textContent = text;
 
-        var valueDiv = document.createElement('div');
+        let valueDiv = document.createElement('div');
         valueDiv.className = 'value';
         valueDiv.appendChild(createAudioPlayer(href));
 
@@ -86,16 +86,16 @@
     }
 
     async function initAudioPlayers() {
-        var galleysItem = document.querySelector('.item.galleys');
+        let galleysItem = document.querySelector('.item.galleys');
         if (!galleysItem) return;
 
-        var galleryLinks = document.querySelectorAll('.galleys_links a.obj_galley_link');
+        let galleyLinks = document.querySelectorAll('.galleys_links a.obj_galley_link');   
 
         // Verifica cada link de forma assíncrona
-        var checkPromises = [];
-        galleryLinks.forEach(function (link) {
-            var text = link.textContent.trim();
-            var href = link.href;
+        let checkPromises = [];
+        galleyLinks.forEach(function (link) {
+            let text = link.textContent.trim();
+            let href = link.href;
 
             checkPromises.push(
                 isAudioFile(href).then(function (result) {
@@ -111,9 +111,9 @@
         });
 
         // Aguarda todas as verificações
-        var results = await Promise.all(checkPromises);
+        let results = await Promise.all(checkPromises);
 
-        var audioLinks = [];
+        let audioLinks = [];
 
         // Coleta e remove links de áudio
         results.forEach(function (result) {
@@ -124,9 +124,9 @@
         });
 
         // Insere os players de áudio
-        var insertPoint = galleysItem;
+        let insertPoint = galleysItem;
         audioLinks.forEach(function (audioData) {
-            var audioItem = createAudioItem(audioData.text, audioData.href);
+            let audioItem = createAudioItem(audioData.text, audioData.href);
             insertPoint.parentNode.insertBefore(audioItem, insertPoint.nextSibling);
             insertPoint = audioItem;
         });
