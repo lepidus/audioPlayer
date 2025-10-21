@@ -10,7 +10,6 @@
     .item.audio-player {
         padding-top: 2rem;
         padding-bottom: 2rem;
-        border-top: 1px solid rgba(0,0,0,0.08);
     }
     .item.audio-player h2.label {
         margin: 0 0 1rem 0;
