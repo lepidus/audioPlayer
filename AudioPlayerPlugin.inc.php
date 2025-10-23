@@ -1,13 +1,17 @@
 <?php
 
 import('lib.pkp.classes.plugins.GenericPlugin');
+import('classes.core.Application');
+import('classes.template.TemplateManager');
+import('lib.pkp.classes.plugins.HookRegistry');
+
 class AudioPlayerPlugin extends GenericPlugin
 {
     public function register($category, $path, $mainContextId = null)
     {
         $success = parent::register($category, $path);
         if ($success && $this->getEnabled()) {
-            HookRegistry::register('TemplateManager::display', [$this, 'addScripts']);
+            HookRegistry::register('TemplateResource::getFilename', array($this, '_overridePluginTemplates'), HOOK_SEQUENCE_CORE);
         }
         return $success;
     }
@@ -20,25 +24,5 @@ class AudioPlayerPlugin extends GenericPlugin
     public function getDescription()
     {
         return __('plugins.generic.audioPlayer.description');
-    }
-
-    public function addScripts($hookName, $args)
-    {
-        $templateMgr = $args[0];
-        $template = $args[1];
-        $request = Application::get()->getRequest();
-
-        if ($template != "frontend/pages/article.tpl") {
-            return false;
-        }
-
-        $templateMgr->addJavaScript(
-            'audioplayer',
-            $request->getBaseUrl() . '/' . $this->getPluginPath() . '/js/AudioPlayer.js',
-            [
-                'contexts' => 'frontend',
-                'priority' => STYLE_SEQUENCE_LAST,
-            ]
-        );
     }
 }
