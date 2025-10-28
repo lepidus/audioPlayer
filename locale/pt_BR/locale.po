@@ -16,3 +16,6 @@ msgstr "Tocador de Áudio"
 
 msgid "plugins.generic.audioPlayer.description"
 msgstr "Permite executar arquivos de áudio diretamente no OJS"
+
+msgid "plugins.generic.audioPlayer.audioNotSupported"
+msgstr "Seu navegador não suporta reprodução de áudio"
