@@ -57,7 +57,17 @@
 	{/if}
 {/if}
 
-{if strpos($galley->getFileType(), 'audio/') !== 0}
+{if strpos($galley->getFileType(), 'audio/') === 0 && $enableAudioPlayer}
+    <div class="item audio-player">
+        <h2 class="label">{$galley->getLabel()|escape}</h2>
+        <div class="value">
+            <audio controls preload="metadata" class="audio-player-tool">
+                <source src="{url page=$page op="download" path=$path}" type="audio/mpeg">
+                {translate key="plugins.generic.audioPlayer.audioNotSupported"}
+            </audio>
+        </div>
+    </div>
+{else}
     {* Don't be frightened. This is just a link *}
     <a class="{if $isSupplementary}obj_galley_link_supplementary{else}obj_galley_link{/if} {$type|escape}{if $restricted} restricted{/if}" href="{url page=$page op="view" path=$path}"{if $labelledBy} aria-labelledby={$labelledBy}{/if}>
 
@@ -80,14 +90,4 @@
             </span>
         {/if}
     </a>
-{else}
-    <div class="item audio-player">
-        <h2 class="label">{$galley->getLabel()|escape}</h2>
-        <div class="value">
-            <audio controls preload="metadata">
-                <source src="{url page=$page op="download" path=$path}" type="audio/mpeg">
-                Seu navegador não suporta reprodução de áudio.
-            </audio>
-        </div>
-    </div>
 {/if}
