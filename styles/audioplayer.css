@@ -1,0 +1,17 @@
+.audio-player-tool {
+    padding-left: 0 !important;
+    padding-right: 0 !important;
+    max-width: 100%;
+}
+
+.audio-player {
+    padding: 0 !important;
+}
+
+.galleys_links .audio-player {
+    margin-top: 12px !important;
+}
+
+.supplementary_galleys_links {
+    margin-top: 0 !important;
+}
