@@ -19,7 +19,7 @@
  * @uses $journalOverride Journal An optional argument to override the current
  *       journal with a specific context
  *}
-
+<link rel="stylesheet" type="text/css" href="/plugins/generic/audioPlayer/styles/audioplayer.css" >
 {* Override the $currentJournal context if desired *}
 {if $journalOverride}
 	{assign var="currentJournal" value=$journalOverride}

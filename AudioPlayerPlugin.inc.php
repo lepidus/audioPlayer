@@ -28,16 +28,8 @@ class AudioPlayerPlugin extends GenericPlugin
     {
         $templateMgr = $args[0];
         $template = $args[1];
-        $request = Application::get()->getRequest();
-        $baseUrl = $request->getBaseUrl();
-        $cssUrl = $baseUrl . '/' . $this->getPluginPath() . '/css/audioplayer.css';
 
         if ($template == 'frontend/pages/article.tpl') {
-            $templateMgr->addStyleSheet(
-                'AudioPlayerCSS',
-                $cssUrl,
-                ['priority' => STYLE_SEQUENCE_LAST]
-            );
             $templateMgr->assign('enableAudioPlayer', true);
         }
 
